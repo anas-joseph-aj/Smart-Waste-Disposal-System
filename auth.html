@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication | Waste Disposal System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">W</span>
+          <span>Waste Disposal System</span>
+        </a>
+        <button class="btn btn-outline mobile-toggle" id="mobileToggle" type="button">Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="about.html">About</a>
+          <a data-nav href="services.html">Services</a>
+          <a data-nav href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions" id="authArea"></div>
+      </div>
+    </header>
+
+    <main class="page auth-main">
+      <section class="container">
+        <div class="auth-shell">
+          <a class="auth-popup-close auth-close-link" href="index.html" aria-label="Close">x</a>
+
+          <article class="auth-brand-panel">
+            <span class="badge">Secure Access Layer</span>
+            <h1 style="font-family: 'IBM Plex Serif', serif;">City Waste Operations Portal</h1>
+            <p>Login or register to access role-based dashboards, pickup workflows, payment approvals, and operational tracking.</p>
+            <div class="grid" style="margin-top: 12px;">
+              <div class="card">
+                <h3>User Access</h3>
+                <p>Request pickups, track status, manage profile, and view payment history.</p>
+              </div>
+              <div class="card">
+                <h3>Collector Access</h3>
+                <p>Check routes, update tracking status, and receive assignment notifications.</p>
+              </div>
+              <div class="card">
+                <h3>Admin Access</h3>
+                <p>Approve payments, control status steps, and monitor analytics and revenue.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="auth-forms-panel">
+            <div class="auth-form-card">
+              <h2>Welcome Back</h2>
+              <p>Secure professional login for User, Collector, and Admin accounts.</p>
+              <form id="loginForm">
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+                <div class="field password-wrap">
+                  <label for="password">Password</label>
+                  <input id="password" name="password" type="password" required />
+                  <button class="password-toggle" type="button" data-toggle-target="password">Show</button>
+                </div>
+                <button class="btn btn-primary" type="submit">Login</button>
+              </form>
+              <div style="margin-top: 10px;">
+                <button class="btn btn-outline" type="button" id="showForgotPassword">Forgot Password?</button>
+              </div>
+            </div>
+
+            <div class="auth-form-card auth-form-secondary" style="margin-top: 14px;">
+              <h2>Create Account</h2>
+              <p>Register a new account to request pickups and track complete workflow updates.</p>
+              <form id="registerForm">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" required />
+                </div>
+                <div class="field">
+                  <label for="regEmail">Email</label>
+                  <input id="regEmail" name="regEmail" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" required />
+                </div>
+                <div class="field">
+                  <label for="role">Role</label>
+                  <select id="role" name="role" required>
+                    <option value="user">User</option>
+                    <option value="collector">Collector</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div class="field password-wrap">
+                  <label for="regPassword">Password</label>
+                  <input id="regPassword" name="password" type="password" required />
+                  <button class="password-toggle" type="button" data-toggle-target="regPassword">Show</button>
+                </div>
+                <div class="field password-wrap">
+                  <label for="confirmPassword">Confirm Password</label>
+                  <input id="confirmPassword" name="confirmPassword" type="password" required />
+                  <button class="password-toggle" type="button" data-toggle-target="confirmPassword">Show</button>
+                </div>
+                <button class="btn btn-primary" type="submit">Register</button>
+              </form>
+            </div>
+
+            <div id="forgotPasswordPanel" class="auth-form-card hidden" style="margin-top: 14px;">
+              <h3>Reset Password</h3>
+              <form id="forgotEmailForm">
+                <div class="field">
+                  <label for="forgotEmail">Enter Registered Email</label>
+                  <input id="forgotEmail" name="forgotEmail" type="email" required />
+                </div>
+                <button class="btn btn-outline" type="submit">Submit Email</button>
+              </form>
+
+              <form id="resetPasswordForm" class="hidden" style="margin-top: 10px;">
+                <div class="field password-wrap">
+                  <label for="resetNewPassword">Create New Password</label>
+                  <input id="resetNewPassword" name="resetNewPassword" type="password" required />
+                  <button class="password-toggle" type="button" data-toggle-target="resetNewPassword">Show</button>
+                </div>
+                <div class="field password-wrap">
+                  <label for="resetConfirmPassword">Confirm Password</label>
+                  <input id="resetConfirmPassword" name="resetConfirmPassword" type="password" required />
+                  <button class="password-toggle" type="button" data-toggle-target="resetConfirmPassword">Show</button>
+                </div>
+                <button class="btn btn-primary" type="submit">Update Password</button>
+              </form>
+            </div>
+
+            <div id="authNotice" class="notice notice-success hidden" style="margin-top: 14px;"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Waste Disposal System | Secure authentication</div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="auth.js"></script>
+  </body>
+</html>

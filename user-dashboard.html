@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard | Waste Disposal System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">W</span>
+          <span>Waste Disposal System</span>
+        </a>
+        <button class="btn btn-outline mobile-toggle" id="mobileToggle" type="button">Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="about.html">About</a>
+          <a data-nav href="services.html">Services</a>
+          <a data-nav href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions" id="authArea"></div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="container">
+        <div class="card">
+          <h1 id="userWelcome" style="font-family: 'IBM Plex Serif', serif;">User Dashboard</h1>
+          <p>Track pickup status, manage profile, complaints, and request history from one panel.</p>
+          <nav class="subnav" id="userSubnav" style="margin-top: 14px;">
+            <button class="subnav-btn active" type="button" data-section="profileSection">Profile</button>
+            <button class="subnav-btn" type="button" data-section="trackingSection">Tracking</button>
+            <button class="subnav-btn" type="button" data-section="complaintsSection">Complaints</button>
+            <button class="subnav-btn" type="button" data-section="historySection">History</button>
+            <button class="subnav-btn" type="button" data-section="notificationsSection">Notifications</button>
+          </nav>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 16px;" id="profileSection">
+        <div class="grid grid-2">
+          <article class="card">
+            <h2>Profile</h2>
+            <div class="profile-preview">
+              <img id="profilePreview" alt="Profile" src="" class="profile-img hidden" />
+            </div>
+            <form id="profileForm">
+              <div class="field">
+                <label for="profileImage">Profile Image</label>
+                <input id="profileImage" name="profileImage" type="file" accept="image/*" />
+              </div>
+              <div class="field">
+                <label for="profileNameInput">Name</label>
+                <input id="profileNameInput" name="profileNameInput" required />
+              </div>
+              <div class="field">
+                <label for="profilePhoneInput">Phone</label>
+                <input id="profilePhoneInput" name="profilePhoneInput" required />
+              </div>
+              <div class="field">
+                <label for="profileAddressInput">Address</label>
+                <textarea id="profileAddressInput" name="profileAddressInput" required></textarea>
+              </div>
+              <div class="field">
+                <label for="profileEmailInput">Email</label>
+                <input id="profileEmailInput" name="profileEmailInput" type="email" required />
+              </div>
+              <p><strong>Role:</strong> <span id="profileRole">-</span></p>
+              <button class="btn btn-primary" type="submit">Update Profile</button>
+            </form>
+            <div id="profileNotice" class="notice notice-success hidden" style="margin-top: 12px;"></div>
+          </article>
+
+          <article class="card">
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+              <div class="field">
+                <label for="currentPassword">Current Password</label>
+                <input id="currentPassword" name="currentPassword" type="password" required />
+              </div>
+              <div class="field">
+                <label for="newPassword">New Password</label>
+                <input id="newPassword" name="newPassword" type="password" required />
+              </div>
+              <div class="field">
+                <label for="confirmNewPassword">Confirm New Password</label>
+                <input id="confirmNewPassword" name="confirmNewPassword" type="password" required />
+              </div>
+              <button class="btn btn-outline" type="submit">Change Password</button>
+            </form>
+            <div id="passwordNotice" class="notice notice-success hidden" style="margin-top: 12px;"></div>
+          </article>
+
+          <article class="card" id="paymentPanel" style="display: none;">
+            <h2>Payment Page</h2>
+            <p>Complete payment to finish request submission.</p>
+            <form id="paymentForm">
+              <div class="field">
+                <label for="paymentAmount">Amount</label>
+                <input id="paymentAmount" name="paymentAmount" readonly />
+              </div>
+              <div class="field">
+                <label>Payment Method</label>
+                <div class="actions-row">
+                  <button class="btn btn-outline payment-method-btn" type="button" data-method="Bank Payment">Bank Payment</button>
+                  <button class="btn btn-outline payment-method-btn" type="button" data-method="UPI Payment">UPI Payment</button>
+                  <button class="btn btn-outline payment-method-btn" type="button" data-method="Card Payment">Card Payment</button>
+                </div>
+                <input id="paymentMethod" name="paymentMethod" type="hidden" required />
+              </div>
+              <div class="field hidden" id="paymentDetailsBlock">
+                <label for="transactionRef">Transaction Details</label>
+                <input id="transactionRef" name="transactionRef" placeholder="Enter transaction id or reference number" />
+                <div class="field" style="margin-top: 8px; margin-bottom: 0;">
+                  <label for="transactionExtra">Additional Details</label>
+                  <input id="transactionExtra" name="transactionExtra" placeholder="UPI id / account / card last 4" />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Payment</button>
+            </form>
+            <div id="paymentNotice" class="notice notice-success hidden" style="margin-top: 12px;"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="container hidden" style="margin-top: 16px;" id="trackingSection">
+        <div class="card">
+          <h2>Tracking Status</h2>
+          <p><strong>Current status:</strong> <span id="latestTrackingStatus">No requests yet.</span></p>
+          <div class="process-steps" id="processSteps">
+            <div class="process-step" id="stepSubmitted">Submit</div>
+            <div class="process-step" id="stepPending">Pending</div>
+            <div class="process-step" id="stepChecking">Checking</div>
+            <div class="process-step" id="stepAssigned">Assigning</div>
+            <div class="process-step" id="stepCompleted">Completed</div>
+          </div>
+          <div class="location-status-card">
+            <div class="location-icon" aria-hidden="true"></div>
+            <div>
+              <strong>Live Location</strong>
+              <p id="animatedTrackingStatus">Status not available</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h2>New Pickup Request</h2>
+          <form id="pickupForm">
+            <div class="field">
+              <label for="wasteType">Waste Type</label>
+              <select id="wasteType" name="wasteType" required></select>
+            </div>
+            <div class="field">
+              <label for="dateTime">Pickup Date & Time</label>
+              <input id="dateTime" name="dateTime" type="datetime-local" required />
+            </div>
+            <div class="field">
+              <label for="address">Address / Location</label>
+              <textarea id="address" name="address" required></textarea>
+            </div>
+            <div class="field">
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes"></textarea>
+            </div>
+            <div class="field">
+              <label for="wasteImage">Upload Waste Image</label>
+              <input id="wasteImage" name="wasteImage" type="file" accept="image/*" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Submit Request</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="container hidden" style="margin-top: 16px;" id="historySection">
+        <div class="card">
+          <h2>Waste Request History</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Waste</th>
+                  <th>Date & Time</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Waste Image</th>
+                  <th>Collector Proof</th>
+                  <th>Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="requestRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h2>Payment History</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                  <th>Paid At</th>
+                </tr>
+              </thead>
+              <tbody id="paymentHistoryRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="container hidden" style="margin-top: 16px;" id="complaintsSection">
+        <div class="grid grid-2">
+          <article class="card">
+            <h2>Complaint Handling</h2>
+            <form id="complaintForm">
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" required />
+              </div>
+              <div class="field">
+                <label for="message">Complaint Details</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button class="btn btn-outline" type="submit">Submit Complaint</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Complaint History</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="complaintHistoryRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <div id="userNotice" class="notice notice-success hidden" style="margin-top: 12px;"></div>
+      </section>
+
+      <section class="container hidden" style="margin-top: 16px;" id="notificationsSection">
+        <div id="notifications"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Waste Disposal System | User operations panel</div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="user-dashboard.js"></script>
+  </body>
+</html>

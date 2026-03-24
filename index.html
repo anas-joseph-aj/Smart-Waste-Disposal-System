@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waste Disposal System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">W</span>
+          <span>Waste Disposal System</span>
+        </a>
+        <button class="btn btn-outline mobile-toggle" id="mobileToggle" type="button">Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="about.html">About</a>
+          <a data-nav href="services.html">Services</a>
+          <a data-nav href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions" id="authArea"></div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="container hero">
+        <div class="hero-card">
+          <span class="badge">Municipal operations platform</span>
+          <h1 style="font-family: 'IBM Plex Serif', serif;">Professional Waste Pickup Management For Modern Cities</h1>
+          <p>
+            Streamline waste collection from request to completion with a secure, role-based platform for residents, field collectors, and administrators.
+          </p>
+          <div class="actions-row hero-actions">
+            <a class="btn btn-primary" href="auth.html">Start Request</a>
+            <a class="btn btn-outline btn-track" data-track-pickup href="user-dashboard.html">Track Pickup</a>
+            <a class="btn btn-outline" href="services.html">Explore Services</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>24/7</strong><span>Request scheduling</span></div>
+            <div class="stat"><strong>Secure</strong><span>Role-based access</span></div>
+            <div class="stat"><strong id="homeCompletedCount">0</strong><span>Completed pickups</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Operational Workflow</h2>
+          <p>Every pickup moves through a controlled, traceable lifecycle with notifications and accountability.</p>
+          <div class="grid">
+            <div class="card">
+              <h3>Request Intake</h3>
+              <p>User submits waste type, location, schedule, and payment details.</p>
+            </div>
+            <div class="card">
+              <h3>Admin Validation</h3>
+              <p>Admin approves payment and progresses status step-by-step.</p>
+            </div>
+            <div class="card">
+              <h3>Route Execution</h3>
+              <p>Collector receives assigned route, updates tracking, and uploads proof.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 24px;">
+        <div class="card">
+          <h2 class="section-title">How Waste Pickup Works</h2>
+          <div class="process-steps" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
+            <div class="process-step active">1. Submit</div>
+            <div class="process-step active">2. Payment</div>
+            <div class="process-step active">3. Approval</div>
+            <div class="process-step active">4. Assignment</div>
+            <div class="process-step active">5. Tracking</div>
+            <div class="process-step active">6. Completed</div>
+          </div>
+          <p style="margin-top: 10px;">From citizen request to operational closure, each step is logged, visible, and managed through dashboard-specific controls.</p>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 24px;">
+        <h2 class="section-title">Core Features</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Citizen Services</h3>
+            <p>Request pickup, track status, submit feedback, manage profile, and raise complaints.</p>
+          </article>
+          <article class="card">
+            <h3>Collector Operations</h3>
+            <p>Assigned route queue, next-route notifications, status updates, and collection proof upload.</p>
+          </article>
+          <article class="card">
+            <h3>Admin Control Center</h3>
+            <p>Payment approvals, user and collector management, analytics, and transaction monitoring.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 24px;">
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Waste Categories</h3>
+            <p>Organic, Plastic, E-waste, and Hazardous segregation with category-wise analytics.</p>
+          </article>
+          <article class="card">
+            <h3>Realtime Visibility</h3>
+            <p>Status updates, notifications, and progress tracking across request lifecycle stages.</p>
+          </article>
+          <article class="card">
+            <h3>Performance Insights</h3>
+            <p>Revenue reports, payment-method totals, completion metrics, and operational graphs.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Waste Disposal System | Sustainable operations platform</div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
